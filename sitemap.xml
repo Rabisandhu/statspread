@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://statspread.io/</loc>
+    <loc>https://statspread.vercel.app/</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://statspread.io/pages/how-to-calculate-z-score-in-excel.html</loc>
+    <loc>https://statspread.vercel.app/pages/how-to-calculate-z-score-in-excel.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://statspread.io/categories/calculators.html</loc>
+    <loc>https://statspread.vercel.app/categories/calculators.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statspread.io/categories/descriptive-stats.html</loc>
+    <loc>https://statspread.vercel.app/categories/descriptive-stats.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statspread.io/categories/hypothesis-testing.html</loc>
+    <loc>https://statspread.vercel.app/categories/hypothesis-testing.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statspread.io/categories/regression.html</loc>
+    <loc>https://statspread.vercel.app/categories/regression.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statspread.io/legal/about.html</loc>
+    <loc>https://statspread.vercel.app/legal/about.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://statspread.io/legal/contact.html</loc>
+    <loc>https://statspread.vercel.app/legal/contact.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://statspread.io/legal/privacy.html</loc>
+    <loc>https://statspread.vercel.app/legal/privacy.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://statspread.io/legal/terms.html</loc>
+    <loc>https://statspread.vercel.app/legal/terms.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://statspread.io/legal/dmca.html</loc>
+    <loc>https://statspread.vercel.app/legal/dmca.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

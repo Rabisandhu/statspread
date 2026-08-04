@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://statspread.io/sitemap.xml
+Sitemap: https://statspread.vercel.app/sitemap.xml
