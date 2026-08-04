@@ -1,0 +1,12 @@
+"StatSpread.io - Universal Z-Score Spreadsheet Starter Workbook"
+"Instructions: Import this pre-formatted CSV file into Excel or Google Sheets. The formulas in Column D will auto-calculate."
+
+"StudentID","RawScore_X","Mean_Mu","StDev_Sigma","Excel_ZScore_Formula","Sheets_ZScore_Formula"
+1001,85,70,10,"=STANDARDIZE(B4, C4, D4)","=STANDARDIZE(B4, C4, D4)"
+1002,72,70,10,"=STANDARDIZE(B5, C5, D5)","=STANDARDIZE(B5, C5, D5)"
+1003,94,70,10,"=STANDARDIZE(B6, C6, D6)","=STANDARDIZE(B6, C6, D6)"
+1004,65,70,10,"=STANDARDIZE(B7, C7, D7)","=STANDARDIZE(B7, C7, D7)"
+1005,78,70,10,"=STANDARDIZE(B8, C8, D8)","=STANDARDIZE(B8, C8, D8)"
+1006,88,70,10,"=STANDARDIZE(B9, C9, D9)","=STANDARDIZE(B9, C9, D9)"
+1007,60,70,10,"=STANDARDIZE(B10, C10, D10)","=STANDARDIZE(B10, C10, D10)"
+1008,91,70,10,"=STANDARDIZE(B11, C11, D11)","=STANDARDIZE(B11, C11, D11)"

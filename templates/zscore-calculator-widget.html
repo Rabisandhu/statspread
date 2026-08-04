@@ -1,0 +1,79 @@
+<!-- StatSpread.io Flagship Universal Z-Score Calculator Component -->
+<div class="calculator-card" id="zscoreCalculatorWidget">
+    <div class="calc-header">
+        <h3 class="calc-title">Universal Z-Score & P-Value Calculator Engine</h3>
+        <span class="badge-verified">Excel & Sheets Verified</span>
+    </div>
+
+    <div class="input-grid">
+        <div class="input-group">
+            <label for="calcRawX">Raw Score (X)</label>
+            <input type="number" id="calcRawX" step="any" placeholder="e.g. 85" value="85">
+        </div>
+        <div class="input-group">
+            <label for="calcMeanMu">Population Mean (&mu;)</label>
+            <input type="number" id="calcMeanMu" step="any" placeholder="e.g. 70" value="70">
+        </div>
+        <div class="input-group">
+            <label for="calcStdevSigma">Standard Deviation (&sigma;)</label>
+            <input type="number" id="calcStdevSigma" step="any" placeholder="e.g. 10" value="10">
+        </div>
+    </div>
+
+    <div id="calcErrorAlert" class="error-message" style="display:none; color: #EF4444; background: #FEF2F2; padding: 10px; border-radius: 6px; margin-bottom: 16px; font-weight: 600;"></div>
+
+    <button class="btn-calc" onclick="runZScoreCalculator()">Calculate Z-Score & P-Value</button>
+
+    <!-- Upgraded 9-Output Results Container -->
+    <div id="calcResultsContainer" class="results-output-suite" style="display:none;">
+        <div class="result-stat-box">
+            <span>Calculated Z-Score (Z):</span>
+            <span id="outZScore" class="result-val">1.5000</span>
+        </div>
+        <div class="result-stat-box">
+            <span>Left-Tail Probability P(Z &le; z):</span>
+            <span id="outPLeft" class="result-val">0.9332</span>
+        </div>
+        <div class="result-stat-box">
+            <span>Right-Tail Probability P(Z &ge; z):</span>
+            <span id="outPRight" class="result-val">0.0668</span>
+        </div>
+        <div class="result-stat-box">
+            <span>Two-Tailed Probability P(|Z| &ge; z):</span>
+            <span id="outPTwo" class="result-val">0.1336</span>
+        </div>
+
+        <div class="interpretation-box">
+            <strong>📢 Plain-English Interpretation:</strong>
+            <p id="outInterpretation" style="margin-top: 6px;">A raw score of X = 85 lies 1.50 standard deviations above the population mean.</p>
+        </div>
+
+        <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+            <strong style="color: #0F172A;">📊 Result Explanation:</strong>
+            <p id="outExplanation" style="margin-top: 4px; font-size: 14px; color: #475569;"></p>
+            <p id="outNextStep" style="margin-top: 8px; font-size: 14px; font-weight: 700; color: #2563EB;"></p>
+        </div>
+
+        <div class="formula-block">
+            <div>
+                <span style="font-size: 11px; color: #94A3B8; display: block; text-transform: uppercase;">Excel Formula</span>
+                <code id="outExcelFormula">=STANDARDIZE(85, 70, 10)</code>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(document.getElementById('outExcelFormula').innerText)">Copy Excel</button>
+        </div>
+
+        <div class="formula-block">
+            <div>
+                <span style="font-size: 11px; color: #94A3B8; display: block; text-transform: uppercase;">Google Sheets Formula</span>
+                <code id="outSheetsFormula">=STANDARDIZE(85, 70, 10)</code>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(document.getElementById('outSheetsFormula').innerText)">Copy Sheets</button>
+        </div>
+
+        <div class="action-bar">
+            <button class="action-btn" onclick="printCalculatorResult()">🖨️ Print Result</button>
+            <button class="action-btn" onclick="sharePageResult()">🔗 Share Result</button>
+            <button class="action-btn" onclick="downloadPDFResult('statspread_z_score_and_p_value_cheat_sheet.pdf')">📄 Download PDF Result</button>
+        </div>
+    </div>
+</div>

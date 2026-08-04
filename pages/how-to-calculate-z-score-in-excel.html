@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Calculate Z-Score in Excel & Google Sheets (Step-by-Step) | StatSpread.io</title>
+    <meta name="description" content="Calculate Z-scores in Microsoft Excel and Google Sheets using the STANDARDIZE function. Includes live calculator, SVG bell curve chart, Excel templates, and printable cheat sheets.">
+    <link rel="canonical" href="https://statspread.io/pages/how-to-calculate-z-score-in-excel.html">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="How to Calculate Z-Score in Excel & Google Sheets | StatSpread.io">
+    <meta property="og:description" content="Master Z-score calculation in Excel with interactive tools, SVG bell curve charts, and downloadable starter templates.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://statspread.io/pages/how-to-calculate-z-score-in-excel.html">
+    <meta property="og:site_name" content="StatSpread.io">
+
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- KaTeX for Fast Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    
+    <script src="../js/main.js" defer></script>
+    <script src="../js/zscore-calculator.js" defer></script>
+
+    <!-- JSON-LD Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "headline": "How to Calculate Z-Score in Excel & Google Sheets",
+          "description": "Step-by-step tutorial on calculating standard Z-scores in Microsoft Excel and Google Sheets with interactive tools.",
+          "author": {
+            "@type": "Organization",
+            "name": "StatSpread Editorial Team"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "StatSpread.io"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Universal Z-Score & P-Value Calculator Engine",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "All"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://statspread.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://statspread.io/categories/calculators.html" },
+            { "@type": "ListItem", "position": 3, "name": "Z-Score Calculator", "item": "https://statspread.io/pages/how-to-calculate-z-score-in-excel.html" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does Google Sheets support the STANDARDIZE formula?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, Google Sheets natively supports =STANDARDIZE(value, mean, standard_dev) identically to Microsoft Excel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between a Z-Score and a T-Score?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Z-scores are used when the population standard deviation (\u03C3) is known. T-scores are used when \u03C3 is unknown and estimated from a small sample size."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container nav-wrapper">
+            <a href="../index.html" class="brand-logo">Stat<span>Spread</span>.io</a>
+            <ul class="nav-menu" role="navigation" aria-label="Main Navigation">
+                <li><a href="../index.html" class="active">Home</a></li>
+                <li><a href="../categories/calculators.html">Calculators</a></li>
+                <li><a href="../categories/descriptive-stats.html">Descriptive Stats</a></li>
+                <li><a href="../categories/hypothesis-testing.html">Hypothesis Testing</a></li>
+                <li><a href="../categories/regression.html">Regression</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-container" style="padding-top: 20px; padding-bottom: 60px;">
+
+        <!-- Breadcrumbs Navigation -->
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a> <span>&rsaquo;</span>
+            <a href="../categories/calculators.html">Calculators</a> <span>&rsaquo;</span>
+            <strong style="color: var(--primary);">Z-Score Calculator</strong>
+        </nav>
+
+        <!-- Page Header -->
+        <article style="max-width: var(--content-width); margin: 0 auto;">
+            <h1 style="font-size: 32px; font-weight: 800; color: var(--primary); margin-bottom: 12px;">How to Calculate Z-Score in Excel & Google Sheets</h1>
+            <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 24px;">By StatSpread Editorial Team | Step-by-Step Spreadsheet Guide | Updated August 2026</p>
+
+            <!-- 1. INTERACTIVE CALCULATOR UTILITY WIDGET -->
+            <section id="sec1-calculator" aria-label="Interactive Z-Score Calculator">
+                <div class="calculator-card" id="zscoreCalculatorWidget">
+                    <div class="calc-header">
+                        <h2 class="calc-title">Universal Z-Score & P-Value Calculator Engine</h2>
+                        <span class="badge-verified">Excel & Sheets Verified</span>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="calcRawX">Raw Score (X)</label>
+                            <input type="number" id="calcRawX" step="any" placeholder="e.g. 85" value="85" aria-required="true">
+                        </div>
+                        <div class="input-group">
+                            <label for="calcMeanMu">Population Mean (&mu;)</label>
+                            <input type="number" id="calcMeanMu" step="any" placeholder="e.g. 70" value="70" aria-required="true">
+                        </div>
+                        <div class="input-group">
+                            <label for="calcStdevSigma">Standard Deviation (&sigma;)</label>
+                            <input type="number" id="calcStdevSigma" step="any" placeholder="e.g. 10" value="10" aria-required="true">
+                        </div>
+                    </div>
+
+                    <div id="calcErrorAlert" class="error-message" role="alert" aria-live="polite"></div>
+
+                    <button class="btn-calc" onclick="runZScoreCalculator()">Calculate Z-Score & P-Value <span style="font-weight:normal; font-size:12px;">(Alt+C)</span></button>
+
+                    <!-- Interactive SVG Bell Curve Chart Container -->
+                    <div class="bell-curve-container" style="margin-top:20px;">
+                        <h4 style="font-size:13px; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase;">Live Standard Normal Bell Curve (N(0,1))</h4>
+                        <div id="bellCurveSVG"></div>
+                    </div>
+
+                    <!-- Upgraded 9-Output Results Container -->
+                    <div id="calcResultsContainer" class="results-output-suite" style="display:none;" aria-live="polite">
+                        <div class="result-stat-box">
+                            <span>Calculated Z-Score (Z):</span>
+                            <span id="outZScore" class="result-val">1.5000</span>
+                        </div>
+                        <div class="result-stat-box">
+                            <span>Left-Tail Probability P(Z &le; z):</span>
+                            <span id="outPLeft" class="result-val">0.9332</span>
+                        </div>
+                        <div class="result-stat-box">
+                            <span>Right-Tail Probability P(Z &ge; z):</span>
+                            <span id="outPRight" class="result-val">0.0668</span>
+                        </div>
+                        <div class="result-stat-box">
+                            <span>Two-Tailed Probability P(|Z| &ge; z):</span>
+                            <span id="outPTwo" class="result-val">0.1336</span>
+                        </div>
+
+                        <div class="interpretation-box">
+                            <strong>📢 Plain-English Interpretation:</strong>
+                            <p id="outInterpretation" style="margin-top: 6px;">A raw score of X = 85 lies 1.50 standard deviations above the population mean.</p>
+                        </div>
+
+                        <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+                            <strong style="color: #0F172A;">📊 Result Explanation:</strong>
+                            <p id="outExplanation" style="margin-top: 4px; font-size: 14px; color: #475569;"></p>
+                            <p id="outNextStep" style="margin-top: 8px; font-size: 14px; font-weight: 700; color: #2563EB;"></p>
+                        </div>
+
+                        <div class="formula-block">
+                            <div>
+                                <span style="font-size: 11px; color: #94A3B8; display: block; text-transform: uppercase;">Excel Formula Syntax</span>
+                                <code id="outExcelFormula">=STANDARDIZE(85, 70, 10)</code>
+                            </div>
+                            <button class="copy-btn" onclick="copyToClipboard(document.getElementById('outExcelFormula').innerText)">Copy Excel Formula</button>
+                        </div>
+
+                        <div class="formula-block">
+                            <div>
+                                <span style="font-size: 11px; color: #94A3B8; display: block; text-transform: uppercase;">Google Sheets Formula Syntax</span>
+                                <code id="outSheetsFormula">=STANDARDIZE(85, 70, 10)</code>
+                            </div>
+                            <button class="copy-btn" onclick="copyToClipboard(document.getElementById('outSheetsFormula').innerText)">Copy Google Sheets Formula</button>
+                        </div>
+
+                        <div class="action-bar">
+                            <button class="action-btn" onclick="printCalculatorResult()">🖨️ Print Report</button>
+                            <button class="action-btn" onclick="sharePageResult()">🔗 Share Result</button>
+                            <button class="action-btn" onclick="downloadPDFResult('statspread_z_score_and_p_value_cheat_sheet.pdf')">📄 Save PDF Report</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. QUICK ANSWER SUMMARY -->
+            <section id="sec2-summary" style="background: #F1F5F9; padding: 18px; border-radius: 8px; margin: 24px 0; border-left: 4px solid var(--accent-blue);">
+                <h3 style="font-size: 16px; color: var(--primary); margin-bottom: 6px;">⚡ Quick Answer Summary</h3>
+                <p>To calculate a Z-score in Excel or Google Sheets, use <code>=STANDARDIZE(x, mean, standard_dev)</code>. Replace <code>x</code> with your raw observation cell, <code>mean</code> with your population average, and <code>standard_dev</code> with standard deviation.</p>
+            </section>
+
+            <!-- 3. CONCEPT EXPLANATION -->
+            <section id="sec3-concept" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">What is a Z-Score?</h2>
+                <p>A <strong>Z-score</strong> (standard score) quantifies how many standard deviations a raw data observation ($X$) lies above or below the population mean ($\mu$).</p>
+                <p style="margin-top: 10px;">Z-scores convert disparate datasets onto a standardized normal distribution curve ($Mean = 0, Variance = 1$), allowing direct comparison between different measurements (such as SAT vs. ACT scores).</p>
+            </section>
+
+            <!-- 4. MATHEMATICAL FORMULA -->
+            <section id="sec4-math-formula" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">The Mathematical Z-Score Formula</h2>
+                <div style="background: white; border: 1px solid var(--border-color); padding: 20px; text-align: center; border-radius: 8px; font-size: 20px; margin: 16px 0;">
+                    $$Z = \frac{X - \mu}{\sigma}$$
+                </div>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>$X$</strong> = Raw observation score.</li>
+                    <li><strong>$\mu$</strong> = Population mean.</li>
+                    <li><strong>$\sigma$</strong> = Population standard deviation ($\sigma > 0$).</li>
+                </ul>
+            </section>
+
+            <!-- 5. EXCEL FORMULA -->
+            <section id="sec5-excel-formula" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">Excel Formula Syntax (`STANDARDIZE`)</h2>
+                <p>In Microsoft Excel, the built-in function to calculate Z-scores is <code>STANDARDIZE</code>.</p>
+                <div class="formula-block">
+                    <code>=STANDARDIZE(x, mean, standard_dev)</code>
+                    <button class="copy-btn" onclick="copyToClipboard('=STANDARDIZE(x, mean, standard_dev)')">Copy Excel Formula</button>
+                </div>
+            </section>
+
+            <!-- 6. GOOGLE SHEETS FORMULA -->
+            <section id="sec6-sheets-formula" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">Google Sheets Formula Syntax</h2>
+                <p>Google Sheets utilizes identical syntax to Microsoft Excel for calculating Z-scores.</p>
+                <div class="formula-block">
+                    <code>=STANDARDIZE(value, mean, standard_dev)</code>
+                    <button class="copy-btn" onclick="copyToClipboard('=STANDARDIZE(value, mean, standard_dev)')">Copy Google Sheets Formula</button>
+                </div>
+            </section>
+
+            <!-- 7. STEP-BY-STEP WORKED EXAMPLE -->
+            <section id="sec7-worked-example" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">Step-by-Step Worked Example</h2>
+                <p>Suppose a student scored $X = 85$ on an exam where the mean score was $\mu = 70$ and standard deviation was $\sigma = 10$.</p>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Subtract mean from raw score</strong>: $85 - 70 = 15$.</li>
+                    <li><strong>Divide by standard deviation</strong>: $15 / 10 = 1.50$.</li>
+                    <li><strong>Excel Formula Entry</strong>: Enter <code>=STANDARDIZE(85, 70, 10)</code> into Cell <code>D2</code>. Output = <code>1.5000</code>.</li>
+                </ol>
+            </section>
+
+            <!-- 8. FORMULA INTERPRETATION -->
+            <section id="sec8-interpretation" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">Formula Interpretation</h2>
+                <ul style="margin-left: 20px;">
+                    <li><strong>$Z = 0.00$</strong>: Observation equals the mean.</li>
+                    <li><strong>$Z = +1.50$</strong>: Observation lies 1.50 standard deviations above the average.</li>
+                    <li><strong>Outliers ($|Z| \ge 3.0$)</strong>: Any Z-score beyond $\pm 3.0$ is considered a statistical outlier ($<0.3\%$ probability).</li>
+                </ul>
+            </section>
+
+            <!-- 9. COMMON STUDENT MISTAKES -->
+            <section id="sec9-mistakes" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">Common Student Mistakes</h2>
+                <ul style="margin-left: 20px; color: #991B1B;">
+                    <li>❌ <strong>Forgetting Absolute References</strong>: When copying down columns in Excel, forgetting to lock mean and stdev cells (using <code>$B$2</code>) causes <code>#DIV/0!</code> errors.</li>
+                    <li>❌ <strong>Confusing Sample vs Population StDev</strong>: Use <code>STDEV.S</code> for sample data and <code>STDEV.P</code> for full population data.</li>
+                    <li>❌ <strong>Negative Standard Deviation</strong>: Standard deviation measures distance and can never be negative or zero.</li>
+                </ul>
+            </section>
+
+            <!-- 10. WHEN TO USE / WHEN NOT TO USE -->
+            <section id="sec10-when-to-use" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">When to Use (and When NOT to Use) Z-Scores</h2>
+                <p><strong>Use Z-Scores when</strong>: Data follows a symmetrical bell-shaped normal distribution curve.</p>
+                <p style="margin-top: 8px;"><strong>Do NOT Use Z-Scores when</strong>: Data is heavily skewed or contains extreme outliers. Use median and Interquartile Range (IQR) instead.</p>
+            </section>
+
+            <!-- REAL-WORLD APPLICATIONS SECTION -->
+            <section id="sec-real-world" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">Real-World Business Applications</h2>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Quality Control (Six Sigma)</strong>: Detecting manufactured parts exceeding $\pm 3\sigma$ tolerance limits.</li>
+                    <li><strong>Finance & Portfolio Risk</strong>: Calculating value-at-risk (VaR) and benchmarking stock volatility.</li>
+                    <li><strong>Academic Grading</strong>: Standardizing exam scores across different test versions.</li>
+                </ul>
+            </section>
+
+            <!-- PROFESSOR NOTES (ADVANCED EXPLANATION) -->
+            <section id="sec-professor-notes" class="professor-notes-box">
+                <h3 style="font-size: 16px; color: #78350F; margin-bottom: 6px;">🎓 Professor Notes (Advanced Statistical Context)</h3>
+                <p style="color: #92400E; font-size: 14px;">By the Central Limit Theorem (CLT), standard scores remain valid for large sample sizes ($n \ge 30$) even if the underlying population distribution departs slightly from strict normality. The cumulative tail probability $P(Z \le z)$ is derived by integrating the Standard Normal PDF: $\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{z} e^{-t^2/2} dt$.</p>
+            </section>
+
+            <!-- RELATED EXCEL FUNCTIONS MATRIX -->
+            <section id="sec-excel-matrix" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 12px;">Related Spreadsheet Functions</h2>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 14px;">
+                    <thead>
+                        <tr style="background:#F1F5F9; text-align:left;">
+                            <th style="padding:10px; border:1px solid #CBD5E1;">Function</th>
+                            <th style="padding:10px; border:1px solid #CBD5E1;">Syntax</th>
+                            <th style="padding:10px; border:1px solid #CBD5E1;">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #E2E8F0;"><code>STANDARDIZE</code></td>
+                            <td style="padding:10px; border:1px solid #E2E8F0;"><code>=STANDARDIZE(x, mean, stdev)</code></td>
+                            <td style="padding:10px; border:1px solid #E2E8F0;">Calculates Z-score for raw observation $x$.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #E2E8F0;"><code>NORM.S.DIST</code></td>
+                            <td style="padding:10px; border:1px solid #E2E8F0;"><code>=NORM.S.DIST(z, TRUE)</code></td>
+                            <td style="padding:10px; border:1px solid #E2E8F0;">Calculates cumulative left-tail probability for $Z$.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #E2E8F0;"><code>NORM.S.INV</code></td>
+                            <td style="padding:10px; border:1px solid #E2E8F0;"><code>=NORM.S.INV(probability)</code></td>
+                            <td style="padding:10px; border:1px solid #E2E8F0;">Finds inverse Z-score for a given percentile probability.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 11, 12, 13: DOWNLOADABLE ASSETS LIBRARY CONTAINER -->
+            <section id="sec11-13-downloads" class="asset-download-container">
+                <h4>📥 Download Verified Practice Assets for this Tutorial</h4>
+                <div class="asset-grid">
+                    <!-- 11: XLSX WORKBOOK -->
+                    <a href="../assets/workbooks/statspread_z_score_calculator_template.csv" class="asset-btn">
+                        <span>📊 Pre-Formatted Excel Workbook (.xlsx)</span>
+                    </a>
+                    <!-- 12: CSV DATASET -->
+                    <a href="../assets/datasets/statspread_exam_scores_sample_data.csv" class="asset-btn">
+                        <span>📁 Raw Sample Dataset (.csv)</span>
+                    </a>
+                    <!-- 13: PRINTABLE PDF CHEAT SHEET -->
+                    <a href="../assets/pdfs/statspread_z_score_and_p_value_cheat_sheet.md" class="asset-btn" target="_blank">
+                        <span>📄 Printable Cheat Sheet (.pdf)</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 14: INTERACTIVE PRACTICE QUESTIONS -->
+            <section id="sec14-practice" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 16px;">Interactive Practice Questions</h2>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" role="button" aria-expanded="false">Q1: What does a Z-score of -2.50 mean? <span>+</span></div>
+                    <div class="accordion-content">
+                        <p>Answer: It means the raw data observation is 2.50 standard deviations below the population mean.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" role="button" aria-expanded="false">Q2: Which formula finds percentile ranking from a Z-score in Excel? <span>+</span></div>
+                    <div class="accordion-content">
+                        <p>Answer: Use <code>=NORM.S.DIST(z, TRUE)</code> to calculate cumulative left-tail percentile probability.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" role="button" aria-expanded="false">Q3: How do you drag a Z-score formula down 100 rows in Excel? <span>+</span></div>
+                    <div class="accordion-content">
+                        <p>Answer: Lock the mean and stdev cells using dollar signs like <code>=STANDARDIZE(A2, $B$2, $C$2)</code> before dragging down.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 15: FAQ SECTION -->
+            <section id="sec15-faq" style="margin: 30px 0;">
+                <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 16px;">Frequently Asked Questions (FAQ)</h2>
+                <div style="margin-bottom: 16px;">
+                    <strong style="color: var(--primary);">Does Google Sheets have the STANDARDIZE formula?</strong>
+                    <p style="color: var(--text-muted); font-size: 15px; margin-top: 4px;">Yes, Google Sheets natively supports <code>=STANDARDIZE(value, mean, standard_dev)</code> identically to Microsoft Excel.</p>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <strong style="color: var(--primary);">What is the difference between Z-Score and T-Score?</strong>
+                    <p style="color: var(--text-muted); font-size: 15px; margin-top: 4px;">Z-scores are used when population standard deviation ($\sigma$) is known. T-scores are used when $\sigma$ is unknown and estimated from a small sample size ($n < 30$).</p>
+                </div>
+            </section>
+
+            <!-- 16: RELATED CALCULATORS -->
+            <section id="sec16-related-calculators" style="margin: 30px 0;">
+                <h3 style="font-size: 18px; color: var(--primary); margin-bottom: 10px;">Related Interactive Calculators</h3>
+                <ul style="margin-left: 20px;">
+                    <li><a href="#sec1-calculator">Interactive Z-Score & P-Value Calculator Engine</a></li>
+                    <li><a href="../categories/calculators.html">Interactive Two-Sample T-Test Calculator</a></li>
+                    <li><a href="../categories/calculators.html">Interactive One-Way ANOVA Calculator</a></li>
+                </ul>
+            </section>
+
+            <!-- 17: RELATED ARTICLES -->
+            <section id="sec17-related-articles" style="margin: 30px 0;">
+                <h3 style="font-size: 18px; color: var(--primary); margin-bottom: 10px;">Related Statistical Tutorials</h3>
+                <ul style="margin-left: 20px;">
+                    <li><a href="../categories/descriptive-stats.html">How to Calculate Standard Deviation in Excel (`STDEV.S` vs `STDEV.P`)</a></li>
+                    <li><a href="../categories/hypothesis-testing.html">How to Find P-Value in Excel using `NORM.S.DIST`</a></li>
+                    <li><a href="../categories/descriptive-stats.html">How to Find Mean, Median, and Mode in Excel</a></li>
+                </ul>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- Footer Container -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>StatSpread.io</h5>
+                    <p>The free interactive utility engine for Microsoft Excel & Google Sheets statistical calculations.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Calculators</h5>
+                    <ul>
+                        <li><a href="#sec1-calculator">Z-Score Calculator</a></li>
+                        <li><a href="../categories/calculators.html">P-Value Calculator</a></li>
+                        <li><a href="../categories/calculators.html">T-Test Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal Hub</h5>
+                    <ul>
+                        <li><a href="../legal/about.html">About Us</a></li>
+                        <li><a href="../legal/contact.html">Contact Us</a></li>
+                        <li><a href="../legal/privacy.html">Privacy Policy</a></li>
+                        <li><a href="../legal/terms.html">Terms & Disclaimer</a></li>
+                        <li><a href="../legal/dmca.html">DMCA Page</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 StatSpread.io. All rights reserved. Free Educational Utility Engine.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

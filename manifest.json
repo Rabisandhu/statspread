@@ -1,0 +1,15 @@
+{
+  "short_name": "StatSpread",
+  "name": "StatSpread.io - Spreadsheet Statistical Utility Engine",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "64x64 128x128 256x256"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "display": "standalone"
+}

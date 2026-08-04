@@ -1,0 +1,21 @@
+StudentID,StudentName,ExamScore,CourseSection
+1001,Student A,85,Section_01
+1002,Student B,72,Section_01
+1003,Student C,94,Section_01
+1004,Student D,65,Section_01
+1005,Student E,78,Section_01
+1006,Student F,88,Section_01
+1007,Student G,60,Section_01
+1008,Student H,91,Section_01
+1009,Student I,75,Section_01
+1010,Student J,82,Section_01
+1011,Student K,68,Section_02
+1012,Student L,79,Section_02
+1013,Student M,84,Section_02
+1014,Student N,71,Section_02
+1015,Student O,96,Section_02
+1016,Student P,63,Section_02
+1017,Student Q,87,Section_02
+1018,Student R,76,Section_02
+1019,Student S,90,Section_02
+1020,Student T,66,Section_02
